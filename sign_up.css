@@ -1,0 +1,164 @@
+/* Базові налаштування */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Контейнер розділеного екрана */
+.split-container {
+    display: flex;
+    width: 1000px;
+    max-width: 95%;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Ліва частина (Фото + Текст) */
+.left-side {
+    flex: 1;
+    /* Підключаємо локально збережене фото з твоєї папки */
+    background: linear-gradient(
+        to bottom, 
+        rgba(0, 0, 0, 0.2), 
+        rgba(0, 0, 0, 0.7)
+    ), url('album-bg.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+    color: #ffffff;
+}
+
+.left-side .content h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.left-side .content p {
+    font-size: 16px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+/* Права частина (Форма) */
+.right-side {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-wrapper {
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.form-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+}
+
+.form-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 24px;
+}
+
+/* Поля вводу */
+.input-group {
+    margin-bottom: 20px; /* Трохи збільшив відступ між полями для кращого вигляду */
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Стан при кліку на поле (Focus) */
+.input-group input:focus {
+    outline: none;
+    border-color: #E07A5F;
+    box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.1);
+}
+
+/* Головна кнопка дії (CTA) */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #E07A5F;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px; /* Додав відступ над кнопкою */
+}
+
+.submit-btn:hover {
+    background-color: #D0694E;
+}
+
+/* Посилання на вхід */
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.login-link a {
+    color: #E07A5F;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Адаптивність для мобільних пристроїв */
+@media (max-width: 768px) {
+    .split-container {
+        flex-direction: column;
+        max-width: 400px;
+    }
+
+    .left-side {
+        padding: 60px 20px;
+        min-height: 250px;
+    }
+
+    .right-side {
+        padding: 30px 20px;
+    }
+}
